@@ -87,15 +87,15 @@ X_scaled = scaler.fit_transform(X_all) # X_all 包含了 2018 到 2025 年的全
 全市场 2018 历史全集 (约 4,000 只)
 ├── 持续健康经营股 (约 3,600 只) ── 活到了 2026 年 (历史表现基准)
 └── 遭遇重大财务造假、连续一字跌停后强制退市 (400+ 只)
-      ├── 典型代表：退市康得、退市博天、乐视网、康美药业、退市华泽...
-      └── 亏损轨迹：高位停牌 ──> 连续 15-30 个一字跌停 ──> 跌幅超 95% ──> 摘牌清退归零
+      ├── 典型代表：退市康得、退市博天、乐视网、退市华泽等
+      └── 亏损轨迹：高位停牌 ──> 连续 15-30 个一字跌停 ──> 跌幅超 95% ──> 摘牌（实际剩余权益及后续处置逐案确认）
 
 若回测系统剔除了这 400 多只退市股：
 回测组合天然免疫了所有 -95% 的黑天鹅巨幅亏损，策略年化超额虚增 5%~10%！
 ```
 
 ### 2.1 ST 警示制度与流动性黑洞
-- **ST / *ST 风险警示**：当上市公司连续亏损或存在重大财务造假违规时，交易所对其施加风险警示，日涨跌幅限制缩减为 $\pm 5\%$。
+- **ST / *ST 风险警示**：当上市公司连续亏损或存在重大财务造假违规时，交易所对其施加风险警示，沪深主板风险警示股的日涨跌幅限制随交易日变化（沪深主板风险警示股自 2026-07-06 起由 5% 调整为 10%，此前适用 5%；参见[上交所](https://star.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20260424_10816474.shtml)、[深交所](https://www.szse.cn/lawrules/service/member/t20260630_621404.html)）；其他板块和特殊交易日按各自规则，不能仅凭当前 ST 标签推算历史限价。
 - **机构股票池底线**：机构股票池有严格的“入库限制”，**严禁买入风险警示股；若已有持仓遭遇 ST，必须在打开跌停板后第一时间平仓**。
 - 如果回测不动态跟踪个股被 ST 的历史变迁，就会在个股断崖暴跌中误将其当成“严重超跌的便宜反转股”大举买入，实盘必死无疑。
 
@@ -118,8 +118,8 @@ X_scaled = scaler.fit_transform(X_all) # X_all 包含了 2018 到 2025 年的全
 
 在金融量化领域，**过拟合不是偶然现象，而是所有量化研究员必须每日对抗的默认状态**。
 
-### 4.1 Marcos López de Prado 的“量化七宗罪”
-对冲基金研究先驱 Marcos López de Prado 在 2019 年发表的演讲与文献中，将量化金融研发中最常见的致命谬误归纳为“量化七宗罪（The 7 Sins of Quantitative Investing）”：
+### 4.1 德意志银行的“量化七宗罪”及风险扩展
+德意志银行研究团队（Luo、Alvarez、Jussa、Sheng Wang、Allen Wang、Rohal 等）于 2014 年 9 月 8 日发布 [Seven Sins of Quantitative Investing](https://hudsonthames.org/wp-content/uploads/2022/01/DB-201409-Seven_Sins_of_Quantitative_Investing.pdf)，讨论幸存者偏差、前瞻偏差、事后叙事、数据窥探、信号衰减与换手、异常值及归一化，以及非对称收益与做空成本。以下是结合本教程场景的风险清单，不是该报告七项标题的逐字转录：
 1. **幸存者偏差（Survivorship Bias）**：使用不包含退市标的的数据集。
 2. **前瞻偏差（Look-ahead Bias）**：使用了事件发生时尚未公开发布的信息。
 3. **讲故事陷阱（Storytelling）**：事后根据策略图表编造宏观或逻辑叙事来合理化噪声。
@@ -189,7 +189,7 @@ $$\text{DSR} \equiv \text{PSR}(SR_0) = \Phi\left( \frac{(\widehat{SR}_{\max} - S
 
 下面的 Python 代码严格对比了**包含未来函数与忽略限价的业余版本**与**引入严格时序切分、涨跌停封板撮合拦截和 DSR 检验的买方版本**。
 
-在项目根目录运行 `python3 -m tutorial.examples.lecture_02_backtest_sanitizer` 或直接执行脚本。
+在项目根目录运行 `uv run --locked python -m examples.lecture_02_backtest_sanitizer`。
 
 <<< @/examples/lecture_02_backtest_sanitizer.py
 
@@ -249,6 +249,6 @@ $$\text{DSR} \equiv \text{PSR}(SR_0) = \Phi\left( \frac{(\widehat{SR}_{\max} - S
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_02_backtest_sanitizer.py`。
+> 1. 打开 `examples/lecture_02_backtest_sanitizer.py`。
 > 2. 观察 `simulate_mock_ashare_universe` 函数中生成的价格路径，尝试增加“停牌机制”（例如每只股票有 1% 的概率在某交易日成交量为 0 且价格不发生变化）。
 > 3. 在撮合引擎中增加对停牌股票的拦截逻辑（停牌期间不能买入也不能卖出），重新运行对比实验，观察组合净值曲线与换手率受到的影响。

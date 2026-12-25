@@ -18,14 +18,29 @@ class ForensicReport:
     raw_rank_ic: float
     neutralized_rank_ic: float
     style_ic_drop_ratio: float
-    raw_top_annual_ret: float
-    realistic_tradeable_top_ret: float
+    ideal_daily_mean_return: float
+    tradeable_daily_mean_return: float
     tradability_haircut_ratio: float
     large_cap_ic: float
     mid_cap_ic: float
     micro_cap_ic: float
     verdict: str
     reasons: List[str]
+
+    @property
+    def execution_gap_bp(self) -> float:
+        """独立日实验的平均收益差，单位为基点。"""
+        return (self.ideal_daily_mean_return - self.tradeable_daily_mean_return) * 1e4
+
+    @property
+    def raw_top_annual_ret(self) -> float:
+        """兼容旧教学接口：每日均值 × 250 的算术缩放，不是组合年化收益率。"""
+        return self.ideal_daily_mean_return * 250.
+
+    @property
+    def realistic_tradeable_top_ret(self) -> float:
+        """兼容旧教学接口：每日均值 × 250 的算术缩放，不是组合年化收益率。"""
+        return self.tradeable_daily_mean_return * 250.
 
     def print_forensic_dossier(self):
         """格式化输出法医审计卷宗"""
@@ -45,9 +60,13 @@ class ForensicReport:
         print(f"  • IC 缩水流失率 (Drop)   : {self.style_ic_drop_ratio * 100:7.2f}% (警报阈值: > 60%)")
         print("-" * 75)
         print("【Test 2: 涨停打板可交易性穿透测试】")
-        print(f"  • 理想假设下多头年化收益 : {self.raw_top_annual_ret * 100:8.2f}%")
-        print(f"  • 剔除涨停无法买入后收益 : {self.realistic_tradeable_top_ret * 100:8.2f}%")
-        print(f"  • 可交易性利润折让率     : {self.tradability_haircut_ratio * 100:7.2f}% (警报阈值: > 40%)")
+        print(f"  • 理想日实验平均收益     : {self.ideal_daily_mean_return * 1e4:8.2f} bp")
+        print(f"  • 可交易日实验平均收益   : {self.tradeable_daily_mean_return * 1e4:8.2f} bp")
+        print(f"  • 成交约束收益差         : {self.execution_gap_bp:8.2f} bp")
+        if np.isfinite(self.tradability_haircut_ratio):
+            print(f"  • 相对收益折让率         : {self.tradability_haircut_ratio * 100:7.2f}% (示例预警阈值: > 40%)")
+        else:
+            print("  • 相对收益折让率         : 不适用（理想日均收益 ≤ 1 bp）")
         print("-" * 75)
         print("【Test 3: 分市值池稳健性检查（不是容量测算）】")
         print(f"  • 头部大盘股池 Rank IC (Top 30% 市值)   : {self.large_cap_ic:8.4f}")
@@ -155,7 +174,7 @@ class AshareFakeAlphaSanitizer:
         )
         ideal_top = top_df.filter(pl.col("_rank") <= pl.col("_top_n"))
         ideal_daily_ret = ideal_top.group_by(self.date_col).agg(pl.col(self.ret_col).mean().alias("r"))
-        ideal_ann_ret = float(ideal_daily_ret["r"].mean() * 250.)
+        ideal_mean = float(ideal_daily_ret["r"].mean())
 
         # 每天是从现金发起的一次独立订单实验；未成交权重留现金（收益为 0）。
         # 标记来自订单时点的模拟/真实成交状态，不能用全天最高价或事后涨幅代替。
@@ -163,12 +182,18 @@ class AshareFakeAlphaSanitizer:
             pl.when(pl.col(self.is_limit_up_col) == 0).then(pl.col(self.ret_col))
             .otherwise(0.).mean().alias("r")
         )
-        tradeable_ann_ret = float(tradeable_daily_ret["r"].mean() * 250.)
-
-        haircut = (ideal_ann_ret - tradeable_ann_ret) / abs(ideal_ann_ret) if abs(ideal_ann_ret) > 1e-12 else float("nan")
-        if haircut > 0.40:
+        tradeable_mean = float(tradeable_daily_ret["r"].mean())
+        # 仅在理想日均收益超过 1 bp 时计算折让，容忍两次求均值的浮点舍入误差。
+        threshold = 1e-4
+        rounding_tol = 1e-12
+        haircut = ((ideal_mean - tradeable_mean) / ideal_mean
+                   if ideal_mean > threshold + rounding_tol else float("nan"))
+        gap_bp = (ideal_mean - tradeable_mean) * 1e4
+        if not np.isfinite(haircut):
+            reasons.append(f"理想日均收益 ≤ 1 bp，折让率不适用；成交约束收益差 {gap_bp:.2f} bp，需复核")
+        elif haircut > 0.40:
             reasons.append(
-                f"涨停打板幸存者陷阱: 剔除无法买入的涨停股票后，多头年化收益从 {ideal_ann_ret*100:.1f}% 骤降至 {tradeable_ann_ret*100:.1f}% (折让 {haircut*100:.1f}%)"
+                f"涨停打板幸存者陷阱: 理想日实验平均收益 {ideal_mean*1e4:.2f} bp，未成交权重留现金后 {tradeable_mean*1e4:.2f} bp（差 {gap_bp:.2f} bp，折让 {haircut*100:.1f}%）"
             )
 
         # ----------------------------------------------------
@@ -200,8 +225,8 @@ class AshareFakeAlphaSanitizer:
             raw_rank_ic=raw_ic,
             neutralized_rank_ic=neutral_ic,
             style_ic_drop_ratio=ic_drop,
-            raw_top_annual_ret=ideal_ann_ret,
-            realistic_tradeable_top_ret=tradeable_ann_ret,
+            ideal_daily_mean_return=ideal_mean,
+            tradeable_daily_mean_return=tradeable_mean,
             tradability_haircut_ratio=haircut,
             large_cap_ic=large_ic,
             mid_cap_ic=mid_ic,

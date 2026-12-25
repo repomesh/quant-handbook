@@ -189,7 +189,7 @@ flowchart LR
 可在终端直接运行验证：
 
 ```bash
-python3 -m examples.lecture_30_performance_attribution_brinson_barra
+uv run --locked python -m examples.lecture_30_performance_attribution_brinson_barra
 ```
 
 <<< @/examples/lecture_30_performance_attribution_brinson_barra.py

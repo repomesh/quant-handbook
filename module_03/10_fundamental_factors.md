@@ -121,7 +121,7 @@ $$Growth_t = \frac{Q_t - Q_{t-4}}{|Q_{t-4}|}, \quad SUE_t = \frac{Q_t - Q_{t-4}}
 
 下面的 Python 代码严格遵循机构级买方规范，将**调仓日当日市值（市场实时状态）**与**最新已公告 PIT 财报指标（历史合法财务状态）**相结合，纯向量化计算 EP、BP、杜邦三因子与应计质量指标。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_10_fundamental_factors`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_10_fundamental_factors`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_10_fundamental_factors.py
 
@@ -151,7 +151,7 @@ shape: (3, 7)
    - 净利率高达 50%，资产周转率稳健（0.54），权益乘数极低（1.24，几乎无负债），现金流/净利润比高达 1.11，ROE 为真实的 33.3%，属于顶尖高质量 Alpha 标的；
 2. **标的 DEMO_C（高杠杆暴雷房企典型）**：
    - 表面上看，其 $EP = 0.075$（PE 仅 13 倍），表面 ROE 高达惊人的 **50.0%**！
-   - 但经过杜邦深度拆解，其权益乘数高达 **40.0**（净资产极薄，负债上万亿），现金流利润比为 **-5.33**（经营现金流巨亏 -80 亿！）。
+   - 但经过杜邦深度拆解，其权益乘数高达 **40.0**（净资产 30 亿元、总资产 1,200 亿元、推算负债 1,170 亿元），现金流利润比为 **-5.33**（经营现金流巨亏 -80 亿！）。
    - 如果缺乏质量因子排雷，传统模型会误将其当作翻倍大牛股买入，最终换来的是债务违约与股价崩塌！
 
 ---
@@ -166,7 +166,7 @@ shape: (3, 7)
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_10_fundamental_factors.py`。
+> 1. 打开 `examples/lecture_10_fundamental_factors.py`。
 > 2. 编写一个函数，根据杜邦三因子构造一个复合质量打分：  
 >    $$\text{QualityScore} = \text{Rank}(\text{dupont\_margin}) + \text{Rank}(\text{dupont\_turnover}) - \text{Rank}(\text{dupont\_leverage})$$
 > 3. 对比 DEMO_A、DEMO_B、DEMO_C 的综合打分排序，观察高杠杆垃圾资产是否被成功排挤到末位。

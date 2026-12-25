@@ -25,8 +25,8 @@ tags: ["交易摩擦", "印花税", "最低佣金", "市场冲击", "平方根�
    > 依托 Citigroup 数十万笔真实机构大单，实证检验了不同市场波动率、调仓速度与股票流动性下的非线性冲击模型。
 2. **Bouchaud, J.-P., Farmer, J. D., & Lillo, F. (2009)**. *"How markets slowly digest changes in supply and demand"*, *Handbook of Financial Markets: Dynamics and Evolution*. North-Holland.  
    > 全球微观结构权威综述，详尽证明了限价订单簿（LOB）深度的凹性特征是诱发平方根冲击定律的物理根源。
-3. **Tóth, B., Lemperiere, Y., Deremble, C., de Lataillade, J., Kockelkoren, J., & Bouchaud, J.-P. (2011)**. *"Anomalous Price Impact and the Emergence of Arbitrage in Worldwide Markets"*, *Physical Review X*, 1(2): 021006.  
-   > 跨越美股、欧股、大宗商品和期货市场的大规模实证研究，证明了 $I(Q) \propto \sigma \sqrt{Q/\text{ADV}}$ 平方根法则在跨资产类别中的普遍成立性。
+3. **Tóth, B., Lemperiere, Y., Deremble, C., de Lataillade, J., Kockelkoren, J., & Bouchaud, J.-P. (2011)**. *"Anomalous Price Impact and the Critical Nature of Liquidity in Financial Markets"*, *Physical Review X*, 1(2): 021006.
+   > 跨越美股、欧股、大宗商品和期货市场的大规模实证研究，提供了平方根关系的理论与经验支持，但仍需按冲击定义、样本和执行方式校准。
 4. **Kissell, Robert (2013)**. *The Science of Algorithmic Trading and Portfolio Management*. Academic Press.  
    > 算法交易与交易成本分析（TCA）工业界权威著作，提供了买卖价差、时延滑点与实施落差（Implementation Shortfall）的度量体系。
 
@@ -155,7 +155,7 @@ $$\boxed{A^* = \frac{D \cdot N \cdot \overline{\text{ADV}}}{9 Y^2 \bar{\sigma}^2
 
 ## 5. 工业级交易摩擦与容量测算引擎实战
 
-在 `tutorial/examples/lecture_28_transaction_friction_and_market_impact.py` 中，我们实现了生产级 `AshareTransactionCostEngine`：
+在 `examples/lecture_28_transaction_friction_and_market_impact.py` 中，我们实现了生产级 `AshareTransactionCostEngine`：
 1. 精准实现买卖不对称印花税、中登过户费与机构最低佣金判定；
 2. 实现基于日成交额 ADV 与波动率的平方根法则冲击模型；
 3. 内置 `evaluate_capacity_curve()` 函数，扫掠不同 AUM 下的冲击、换手、净超额与利润曲线。
@@ -163,7 +163,7 @@ $$\boxed{A^* = \frac{D \cdot N \cdot \overline{\text{ADV}}}{9 Y^2 \bar{\sigma}^2
 可在终端直接运行验证：
 
 ```bash
-python3 -m examples.lecture_28_transaction_friction_and_market_impact
+uv run --locked python -m examples.lecture_28_transaction_friction_and_market_impact
 ```
 
 <<< @/examples/lecture_28_transaction_friction_and_market_impact.py

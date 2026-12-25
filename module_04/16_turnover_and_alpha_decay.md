@@ -121,7 +121,7 @@ $$e^{-\lambda \cdot t_{1/2}} = \frac{1}{2} \implies -\lambda \cdot t_{1/2} = \ln
 
 下面的 Python 代码严格遵循机构级买方规范，包含**多阶自相关计算**、**名单替换率**、**边际与累计 IC 衰减分析**、**半衰期对数回归拟合**以及**不同调仓周期的摩擦情景推演**。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_16_turnover_and_alpha_decay`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_16_turnover_and_alpha_decay`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_16_turnover_and_alpha_decay.py
 
@@ -174,6 +174,6 @@ $$e^{-\lambda \cdot t_{1/2}} = \frac{1}{2} \implies -\lambda \cdot t_{1/2} = \ln
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_16_turnover_and_alpha_decay.py`。
+> 1. 打开 `examples/lecture_16_turnover_and_alpha_decay.py`。
 > 2. 将情景表中的往返成本参数从 35 bps 调整为万 15（15 bps，模拟极低佣金的大市值标的），观察最佳调仓周期会向前移动到几天？
 > 3. 为什么在实盘指数增强策略中，量化机构往往采用“每天调仓 20% 底仓（分批滚动滚动换仓）”而不是“每周五一次性调仓 100%”？这样做的微观流动性优势是什么？

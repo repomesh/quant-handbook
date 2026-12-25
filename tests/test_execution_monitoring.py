@@ -39,6 +39,18 @@ def report(monitor=None, returns=(0., 0.), day='2025-01-03', **kwargs):
         kwargs.pop('baseline_features', {}), kwargs.pop('live_features', {}), **kwargs)
 
 
+class MarketRuleBoundaryTests(unittest.TestCase):
+    def test_main_board_risk_warning_respects_supplied_price_limits(self):
+        # ¥10 参考价，旧规则（2026-07-03）限价 9.50/10.50；
+        # 新规则（2026-07-06）限价 9.00/11.00。由上游行情提供。
+        with self.assertRaisesRegex(ValueError, '开盘价超过涨停价'):
+            bar(10.60, limit_up_price=10.50, limit_down_price=9.50)
+        new_bar = bar(10.60, limit_up_price=11.00, limit_down_price=9.00)
+        sim = AshareExecutionMatchingSimulator(price_slippage=0)
+        self.assertEqual(sim.simulate_order_execution('A', 'BUY', 100, new_bar),
+                         (True, 100, 10.60, 'FILLED'))
+
+
 class AccountTests(unittest.TestCase):
     def test_new_position_has_market_value_and_close_mark(self):
         e = account()

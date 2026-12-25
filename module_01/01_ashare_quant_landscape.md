@@ -44,7 +44,7 @@ $$R_{p,t} = \underbrace{\beta_m R_{m,t}}_{\text{Market Beta}} + \underbrace{\sum
 
 ### 1.2 主动管理基本法则（The Fundamental Law of Active Management）
 
-买方量化的超额收益能够做到多高？收益预测能力如何转化为最终的组合表现？Richard Grinold 与 Ronald Kahn 在其量化投资圣经 *Active Portfolio Management (1999)* 中提出了著名的**主动管理基本法则（FLAM）**：
+买方量化的超额收益能够做到多高？收益预测能力如何转化为最终的组合表现？Richard Grinold 与 Ronald Kahn 在其量化投资圣经 *Active Portfolio Management (1999)* 中系统介绍了**主动管理基本法则（FLAM）**，简化形式为 $\text{IR} \approx \text{IC} \sqrt{N}$。Clarke、de Silva、Thorley (2002) 在[组合约束扩展](https://doi.org/10.2469/faj.v58.n5.2468)中引入转移系数 TC：
 
 $$\text{IR} \approx \text{IC} \times \sqrt{N} \times \text{TC}$$
 
@@ -55,7 +55,7 @@ $$\text{IR} \approx \text{IC} \times \sqrt{N} \times \text{TC}$$
   - 若在**沪深 300** 范围内选股（300 只股票），即使每周换仓一次（一年约 50 次），广度上限约为 $300 \times 50 = 15,000$。
   - 若在**中证 1000** 范围内选股（1000 只股票），周频广度即跃升至 $1000 \times 50 = 50,000$。
   - 这从数学底层解释了：**为什么国内量化私募的主战场会从中证 500 持续下沉到中证 1000 和中证 2000——股票池的广度 $N$ 越大，容纳的独立博弈机会越多，组合能够实现的 $\text{IR}$ 上限就越高！**
-- **$\text{TC}$ (Transfer Coefficient，约束转化系数)**：衡量预测信号在转化为真实投资组合时受到的约束损耗（取值区间 $[0, 1]$）。
+- **$\text{TC}$ (Transfer Coefficient，约束转化系数)**：衡量预测信号在转化为真实投资组合时受到的约束损耗（常见有效组合情景下取 $[0, 1]$；按相关系数定义理论上也可为负）。
   - 在完全无摩擦、允许自由借券做空的理想市场中，$\text{TC} \approx 1.0$。
   - 在 A 股市场，由于**做空受限（单边多头限制）**、**个股涨跌停导致无法成交**、**严格的行业与个股权重上限**，$\text{TC}$ 通常会骤降至 **$0.3 \sim 0.6$**。这意味着超过一半的原始预测信号在组合构建环节被现实约束消耗掉了。
 
@@ -122,7 +122,7 @@ flowchart TD
 4. **算法执行团队（Execution Trading）**：负责将理论目标持仓以最小的市场冲击成本（Slippage & Market Impact）在连续交易时段内完成换仓。
 
 ### 2.3 机构交易账户结构与衍生品工具
-- **普通证券账户 vs 信用账户（两融）**：普通量化指增产品使用托管在券商的普通证券账户；涉及融券做空或融券 T0 策略时需要使用信用账户。
+- **普通证券账户 vs 信用账户（两融）**：普通量化指增产品使用托管在券商的普通证券账户；涉及融券做空时需要使用信用账户，并遵守现行归还证券等规定。
 - **DMA 业务（Direct Market Access）**：过去私募通过券商自营交易柜台直连（通常带有 2~4 倍杠杆及收益互换 TRS 结构）开展市场中性策略。2024 年监管新规后，DMA 业务杠杆受到严格压降，促使策略向平层中性或公募指增转移。
 - **雪球期权（Snowball Options）与基差的联动**：券商发行的挂钩中证 500 / 中证 1000 的自动敲入敲出结构（雪球期权），其对冲端是在股指期货（IC/IM）上进行高抛低吸的动态 Delta 对冲。当市场急跌触发大面积“敲入点位”时，券商对冲盘需要迅速平掉多头空仓，从而引发期指急剧贴水放大，对市场中性策略产生巨大的基差损耗冲击。
 
@@ -196,14 +196,14 @@ flowchart TD
 
 ### 3.3 日内微观回转交易（T0 策略）
 
-由于 A 股实行 T+1 制度（当日买入股票当日不可卖出），高频交易者无法像美股市场那样进行无限次日内往返撮合。国内量化界演化出了两种独特的 T0 模式：
+由于 A 股实行 T+1 制度（当日买入股票当日不可卖出），高频交易者无法像美股市场那样进行无限次日内往返撮合。国内量化界形成过以下日内回转方式，其中第二种为历史做法：
 
 1. **底仓 T0（Inventory T0）**：
    - 前提：指增或长线账户长期持有 10,000 股某股票。
    - 操作：日内基于微观盘口订单流不平衡（Order Flow Imbalance, OFI），在早盘快速冲高时卖出 3,000 股昨仓；在午后恐慌跳水时以更低价格接回 3,000 股新仓。
-   - 结果：收盘时股票总持仓仍为 10,000 股，但账面锁定了日内高抛低吸的无隔夜风险现金收益。
-2. **融券 T0（Margin T0）**：
-   - 借入券商的专项融券配额池，早盘卖空，尾盘买入现货还券。
+   - 结果：收盘时股票总持仓仍为 10,000 股，但可能实现日内价差收益，仍面临成交、库存及隔夜持仓风险。
+2. **历史上的融券 T0（Margin T0）**：
+   - 历史上有早盘融券卖出、尾盘买券还券的做法。自 2015-08-03 起，融券卖出后须自次一交易日起偿还所融入证券，不能当日还券。参见[上交所现行融资融券实施细则第十五条](https://www.sse.com.cn/lawandrules/sselawsrules2025/trade/specific/margin/c/c_20250616_10782015.shtml)与[历史规则说明](https://star.sse.com.cn/services/tradingservice/margin/edu/c/c_20161025_4192521.shtml)。
 
 ---
 
@@ -229,7 +229,7 @@ A 股主板与双创板在连续竞价期间均实施“申报价格笼子”限
 - **对量化算法的影响**：算法交易程序严禁直接以远高于市价的价格市价扫盘，超出笼子范围的报单将被交易所主机判定为**废单**！
 
 ### 4.2 涨跌停板与流动性完全冻结
-- **主板股票**：前一日收盘价的 $\pm 10\%$（ST 股票为 $\pm 5\%$）。
+- **主板股票**：通常为参考前收盘价的 $\pm 10\%$（沪深主板风险警示股自 2026-07-06 起由 5% 调整为 10%，此前适用 5%；参见[上交所](https://star.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20260424_10816474.shtml)、[深交所](https://www.szse.cn/lawrules/service/member/t20260630_621404.html)）。上市初期、退市整理等特殊情形另按当日规则处理；回测应使用交易日期、当日证券状态及交易所发布的实际涨跌停价。
 - **双创板（创业板/科创板）**：$\pm 20\%$。
 - **北交所**：$\pm 30\%$。
 - **量化回测物理定律**：
@@ -237,7 +237,7 @@ A 股主板与双创板在连续竞价期间均实施“申报价格笼子”限
   - **封死跌停板**（卖一挂单巨量封单无买盘承接）：**严禁撮合任何卖出订单，持仓强制被动顺延至下一交易日！**
 
 ### 4.3 市场冲击成本与平方根定律（Square-Root Law）
-学术界与业界（Bouchaud 2004, Almgren 2005）公认的市场冲击成本遵循经典的平方根定律：
+平方根冲击是一种常见经验近似（参见 Tóth et al., 2011），并非适用于所有市场、执行速度和冲击定义的恒等式：
 
 $$I(Q) = Y \cdot \sigma \cdot \sqrt{\frac{Q}{V}}$$
 
@@ -275,7 +275,7 @@ $$I(Q) = Y \cdot \sigma \cdot \sqrt{\frac{Q}{V}}$$
 
 1. **主动投资管理圣经**：  
    Grinold, R. C., & Kahn, R. N. (1999). *Active Portfolio Management: A Quantitative Approach for Producing Superior Returns and Controlling Risk*. McGraw-Hill.  
-   *核心贡献*：正式提出主动管理基本法则（FLAM: $\text{IR} = \text{IC} \times \sqrt{N}$），奠定了现代多因子与超额收益分解的理论基石。
+   *核心贡献*：系统阐述主动管理基本法则（FLAM: $\text{IR} = \text{IC} \times \sqrt{N}$），奠定了现代多因子与超额收益分解的理论基石。Clarke, R., de Silva, H., & Thorley, S. (2002). [Portfolio Constraints and the Fundamental Law of Active Management](https://doi.org/10.2469/faj.v58.n5.2468). *Financial Analysts Journal*, 58(5), 48–66：引入 TC 衡量组合约束带来的预测转化损失。
 2. **多因子定价理论发轫**：  
    Fama, E. F., & French, K. R. (1993). *Common risk factors in the returns on stocks and bonds*. Journal of Financial Economics.  
    *核心贡献*：提出经典的 Fama-French 三因子模型（Market, SMB, HML），开创了资产定价中从单一 CAPM 走向系统性风险因子的先河。
@@ -285,7 +285,8 @@ $$I(Q) = Y \cdot \sigma \cdot \sqrt{\frac{Q}{V}}$$
 4. **市场微观结构与冲击成本**：  
    Bouchaud, J. P., Gefen, Y., Potters, M., & Wyart, M. (2004). *Fluctuations and response in financial markets: the subtle nature of ‘random’ price changes*. Quantitative Finance.  
    Almgren, R., Thum, C., Hauptmann, E., & Li, H. (2005). *Direct estimation of equity market impact*. Risk.  
-   *核心贡献*：从物理学统计力学与海量实盘订单流出发，确立了市场冲击成本遵循订单规模平方根规律（Square-Root Law）。
+   Tóth, B., et al. (2011). [Anomalous Price Impact and the Critical Nature of Liquidity in Financial Markets](https://doi.org/10.1103/PhysRevX.1.021006). *Physical Review X*, 1, 021006.
+   *核心贡献*：Tóth 等提供平方根冲击规律的理论解释及实证支持；[Almgren 等（2005）](https://www.cis.upenn.edu/~mkearns/finread/costestim.pdf)针对暂时冲击与交易速率估计的是约 3/5 次幂，并非 1/2。
 5. **金融机器学习方法论**：  
    López de Prado, M. (2018). *Advances in Financial Machine Learning*. John Wiley & Sons.  
    *核心贡献*：系统揭露了量化金融中伪回测的七大陷阱，提出了三重障碍法（Triple Barrier Method）、去重标签法与组合交叉验证（PurgedGroupTimeSeriesSplit）。
@@ -296,7 +297,7 @@ $$I(Q) = Y \cdot \sigma \cdot \sqrt{\frac{Q}{V}}$$
 
 下面的 Python 代码严格遵循机构级买方规范，同时封装了**主动管理基本法则（FLAM）理论超额测算**、**单次全真换仓摩擦精细分解**以及**期货贴水多维侵蚀敏感性分析**。
 
-在项目根目录运行 `python3 -m tutorial.examples.lecture_01_comprehensive_cost_engine` 或直接执行脚本。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_01_comprehensive_cost_engine`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_01_comprehensive_cost_engine.py
 

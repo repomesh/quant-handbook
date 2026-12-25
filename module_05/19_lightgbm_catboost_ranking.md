@@ -55,7 +55,7 @@ $$\text{DCG}@K = \sum_{i=1}^K \frac{2^{rel_i} - 1}{\log_2(i + 1)}, \quad \text{N
 
 其中 $rel_i$ 为股票 $i$ 的收益相关度评级（如按未来收益率分成 0~4 档），$i$ 为模型预测排序位次。
 
-- **分母 $\log_2(i + 1)$ 的位置折损机制**：排在第 1 名的股票获得最大权重，排在第 100 名之后的股票权重急剧衰减至近乎为零！
+- **分母 $\log_2(i + 1)$ 的位置折损机制**：排在第 1 名的股票获得最大权重，第 100 名的折损权重仍约为 $1/\log_2(101) = 0.1502$；NDCG@K 中第 K 名之后不计入该指标是由于求和截断，而非对数折损接近零。
 - **LambdaRank 虚拟梯度（$\lambda$-Gradient）数学推导**：  
   由于 NDCG 是非连续的阶梯排序函数、无法直接求导，微软学者 Christopher Burges 等提出了**虚拟梯度 $\lambda_{ij}$**：
 
@@ -96,7 +96,7 @@ flowchart LR
 | `max_depth` | **3 ~ 5** | -1 (无限制) | **强制使用极浅的弱学习器**，杜绝深层树死记硬背历史噪声 |
 | `num_leaves` | **8 ~ 20** | 31 | 叶子节点上限，在浅层树下需满足 $\le 2^{\text{max\_depth}}$ |
 | `min_child_samples` | **100 ~ 500** | 20 | **单叶子最小样本行数**。防止树针对某几只妖股单独开辟专有分裂路径 |
-| `feature_fraction` | **0.50 ~ 0.70** | 1.0 | 每次分裂随机抽样因子特征，破坏特征强共线性 |
+| `feature_fraction` | **0.50 ~ 0.70** | 1.0 | 每棵树随机抽样部分特征；按节点抽样应使用 `feature_fraction_bynode`（见 [LightGBM 参数文档](https://lightgbm.readthedocs.io/en/latest/Parameters.html#feature-fraction)） |
 | `bagging_fraction` | **0.60 ~ 0.80** | 1.0 | 样本行随机下采样，注入时序抗震泛化性 |
 | `learning_rate` | **0.01 ~ 0.03** | 0.1 | 慢工出细活，结合 `early_stopping` 防止过快冲过极值点 |
 | `reg_alpha` (L1) | **0.5 ~ 2.0** | 0.0 | 叶子权重绝对值惩罚，引入稀疏性 |
@@ -127,7 +127,7 @@ flowchart TD
 
 下面的 Python 代码严格遵循机构级买方规范，基于 **LightGBM 原生 Group 排序模式**，使用带 Purging 隔离的数据集训练 LambdaMART 排序模型。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_19_lightgbm_catboost_ranking`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked --extra ml python -m examples.lecture_19_lightgbm_catboost_ranking`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_19_lightgbm_catboost_ranking.py
 
@@ -172,6 +172,6 @@ shape: (8, 3)
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_19_lightgbm_catboost_ranking.py`。
+> 1. 打开 `examples/lecture_19_lightgbm_catboost_ranking.py`。
 > 2. 将目标函数模式从 `objective="lambdarank"` 切换为 `objective="regression"`（均方误差 MSE），保持其他超参数完全一致。
 > 3. 重新运行训练，对比两种模式下验证集的平均 Rank IC 与前 10% 优质股票的命中率差异。

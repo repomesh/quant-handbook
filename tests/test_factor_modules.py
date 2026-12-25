@@ -201,6 +201,24 @@ class EvaluationRegressions(unittest.TestCase):
         report = engine.audit_factor(df, 'f')
         self.assertEqual(report.realistic_tradeable_top_ret, 0.)
 
+    def test_execution_daily_gap_and_positive_baseline_guard(self):
+        engine = lecture(17, 'fake_alpha_forensics').AshareFakeAlphaSanitizer(date_col='date')
+        # 80 只股票的前 10% 共 8 只，等权求均值时 1 bp 可能向上舍入。
+        for daily, expected_ratio in [(0., None), (-.01, None), (.00005, None),
+                                      (.0001, None), (.00010001, 1.), (.02, 1.)]:
+            rows = [dict(date=d, symbol=f'{s:02d}', market_cap=float(10+s*s), f=float(s),
+                         ret_fwd_1d=daily, is_limit_up_next_day=1)
+                    for d in range(3) for s in range(80)]
+            report = engine.audit_factor(pl.DataFrame(rows), 'f')
+            self.assertAlmostEqual(report.ideal_daily_mean_return, daily)
+            self.assertEqual(report.tradeable_daily_mean_return, 0.)
+            self.assertAlmostEqual(report.execution_gap_bp, daily*10000)
+            if expected_ratio is None:
+                self.assertTrue(np.isnan(report.tradability_haircut_ratio))
+                self.assertEqual(report.verdict, 'REVIEW')
+            else:
+                self.assertAlmostEqual(report.tradability_haircut_ratio, expected_ratio)
+
     def test_all_blocked_day_is_not_removed_from_return_average(self):
         engine = lecture(17, 'fake_alpha_forensics').AshareFakeAlphaSanitizer(date_col='date')
         df = pl.DataFrame([dict(date=d, symbol=str(s), market_cap=float(s*s+10), f=float(s),

@@ -185,7 +185,7 @@ $$\boxed{\sigma_P = \sum_{k=1}^K x_{PA}(k) \cdot \text{FMCAR}(k) + \frac{\mathbf
 
 ## 8. 工业级 cvxpy 指数增强优化器实战
 
-在 `tutorial/examples/lecture_24_cvxpy_portfolio_optimization.py` 中，我们实现了生产级 `AshareIndexEnhancementOptimizer`：
+在 `examples/lecture_24_cvxpy_portfolio_optimization.py` 中，我们实现了生产级 `AshareIndexEnhancementOptimizer`：
 1. 封装了 Barra 结构化协方差降维加速；
 2. 完整构建行业硬中性、市值容差、个股主动超配与年化跟踪误差硬上限约束；
 3. 输出最优配置权重 $\mathbf{w}^*$，并严格校核每一项 KKT 约束残差。
@@ -193,7 +193,7 @@ $$\boxed{\sigma_P = \sum_{k=1}^K x_{PA}(k) \cdot \text{FMCAR}(k) + \frac{\mathbf
 可在终端直接运行验证：
 
 ```bash
-python3 -m examples.lecture_24_cvxpy_portfolio_optimization
+uv run --locked --extra optimization python -m examples.lecture_24_cvxpy_portfolio_optimization
 ```
 
 <<< @/examples/lecture_24_cvxpy_portfolio_optimization.py

@@ -38,10 +38,12 @@ tags: ["A股特殊规则", "涨跌停撮合", "价格笼子", "被动锁仓", "�
 
 | 证券板块 | 证券代码前缀 | 正常交易日涨跌幅 | ST / *ST 风险警示涨跌幅 | IPO 上市初期规则 |
 | :--- | :--- | :--- | :--- | :--- |
-| **沪深主板** | 600, 601, 603, 000, 001 | $\pm 10\%$ | $\pm 5\%$ | 前 5 个交易日不设涨跌幅限制，随后 $\pm 10\%$ |
+| **沪深主板** | 600, 601, 603, 000, 001 | $\pm 10\%$ | 2026-07-06 前 $\pm 5\%$，此日起 $\pm 10\%$ | 前 5 个交易日不设涨跌幅限制，随后 $\pm 10\%$ |
 | **创业板（ChiNext）** | 300, 301 | $\pm 20\%$ | $\pm 20\%$ | 前 5 个交易日不设涨跌幅限制，随后 $\pm 20\%$ |
 | **科创板（STAR Market）** | 688 | $\pm 20\%$ | $\pm 20\%$ | 前 5 个交易日不设涨跌幅限制，随后 $\pm 20\%$ |
 | **北交所（BSE）** | 8xx, 43x, 920 | $\pm 30\%$ | $\pm 30\%$ | 首日无涨跌幅，随后 $\pm 30\%$ |
+
+主板风险警示股限幅调整以交易日为准（[上交所](https://star.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20260424_10816474.shtml)、[深交所](https://www.szse.cn/lawrules/service/member/t20260630_621404.html)）；此表仅概括常规交易日，撮合示例由上游传入实际限价，不根据证券代码或现时 ST 状态反推历史限价。
 
 ### 2.2 涨跌停撮合物理机制与“被动锁仓（Passive Lock-in）”
 
@@ -138,15 +140,15 @@ $$P_{\text{ex}} = \frac{P_{\text{before}} - d + p_{\text{allot}} \cdot r_{\text{
 
 ## 6. 工业级特殊撮合与公司行为账本实战
 
-在 `tutorial/examples/lecture_29_matching_rules_limits_suspensions.py` 中，我们实现了生产级 `AshareSpecialMatchingEngine`：
+在 `examples/lecture_29_matching_rules_limits_suspensions.py` 中，教学示例由 `AshareExecutionMatchingSimulator` 和 `CorporateActionBook` 组成：
 1. 实现严格的开盘涨跌停判定、停牌识别与保守拒单；
-2. 实现了单笔调仓基于开盘流动性上限的等比例部分成交（Partial Fill）；
-3. 实现了 `CorporateActionTracker`，完美处理股权登记日快照、应收股利冻结、派息日现金解冻与送转股上市的全流程对账。
+2. 实现了单笔委托基于显式开盘可成交量上限及申报数量规则的部分成交（Partial Fill）；
+3. 实现了 `CorporateActionBook`，演示股权登记日快照、除权日确认应收及送转权益、派息到账、送转股上市的分阶段对账。连续竞价价格笼子校验、停牌期间行业指数估值、盘中排队与零碎股分配均未在本示例实现。
 
 可在终端直接运行验证：
 
 ```bash
-python3 -m examples.lecture_29_matching_rules_limits_suspensions
+uv run --locked python -m examples.lecture_29_matching_rules_limits_suspensions
 ```
 
 <<< @/examples/lecture_29_matching_rules_limits_suspensions.py
@@ -164,10 +166,10 @@ python3 -m examples.lecture_29_matching_rules_limits_suspensions
   - 精确核算了印花税单边 $0.05\%$、机构佣金及最低 5 元保底陷阱；
   - 推导了非线性平方根法则冲击模型，并解析求解了**策略黄金 AUM 容量峰值闭式解**。
 - [x] **A 股特殊撮合规则代码级闭环（第 29 讲）**：
-  - 实现了涨跌停板保守拒单、被动锁仓与 2% 申报价格笼子机制；
-  - 实现了停牌标的中基协行业指数估值调整法；
+  - 实现了开盘触及不利价格限制的保守拒单与显式流动性上限下的部分成交；被锁仓的持仓须由上层账户管理；
+  - 实现了停牌拒单；价格笼子和停牌估值仅在正文讨论，未纳入示例代码；
   - 完整跑通了股权登记、除权除息、分红到账与送转上市的四阶段严密对账。
 
-至此，我们的策略不仅在回测中跑出了真实可信的扣费净资产曲线，而且做好了上线实盘柜台的所有制度准备！
+上述示例验证有限的教学合约，不能证明真实成交、净值或实盘上线就绪；生产环境仍需校验完整的交易规则、账户及行情接口。
 
 在接下来的 **第八模块：生产级监控系统、业绩归因与实盘上线** 中，我们将为策略装上全天候的**业绩归因显微镜（Brinson 与 Barra 归因）**与**风控熔断预警看板（跟踪误差漂移与 PSI 特征监控）**，护航策略实盘长期稳健运行！

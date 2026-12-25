@@ -97,7 +97,7 @@ $$\text{Illiq}_{20,t} = \frac{1}{20} \sum_{k=0}^{19} \frac{|r_{t-k}|}{\text{Turn
 
 下面的 Python 代码严格遵循机构级买方规范，使用 **Polars 原生表达式**多核并行计算 15 个量价特征。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_09_price_volume_factors`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_09_price_volume_factors`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_09_price_volume_factors.py
 
@@ -144,6 +144,6 @@ shape: (3, 9)
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_09_price_volume_factors.py`。
+> 1. 打开 `examples/lecture_09_price_volume_factors.py`。
 > 2. 尝试添加一个新因子：**过去 20 天的真实波动幅度均值（Average True Range, ATR20）**，计算公式为 $\text{TR}_t = \max(\text{High}_t - \text{Low}_t, |\text{High}_t - \text{Close}_{t-1}|, |\text{Low}_t - \text{Close}_{t-1}|)$。
 > 3. 运行引擎，打印标的 `000001.SZ` 的 ATR20 结果。

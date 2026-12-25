@@ -96,7 +96,7 @@ $$\operatorname{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \operatorname{s
 
 下面的 Python 代码严格遵循工程规范，使用 **PyTorch** 构建一个轻量级的 `AshareHybridSeqNet`（1D-CNN + GRU 复合架构），接收滑动窗口张量输入并完成前向传播与梯度训练循环。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_21_deep_learning_boundaries`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked --extra deep python -m examples.lecture_21_deep_learning_boundaries`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_21_deep_learning_boundaries.py
 
@@ -129,6 +129,6 @@ $$\operatorname{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \operatorname{s
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_21_deep_learning_boundaries.py`。
+> 1. 打开 `examples/lecture_21_deep_learning_boundaries.py`。
 > 2. 尝试向网络中添加一层 Dropout（`nn.Dropout(p=0.3)`），观察其对训练集收敛速度与防过拟合的作用。
 > 3. 思考题：在构建时序滑动窗口时，如果某只股票在过去 20 天内曾经发生过停牌（有 5 天数据缺失），在构造形如 `(Batch, 20, Features)` 的三维张量时，应该如何合规处理这 5 天的缺失时间步？直接剔除该股票还是使用前向填充？

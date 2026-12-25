@@ -25,7 +25,7 @@ A 股量化数据特征矩阵规模全景
 全市场正常交易与历史退市标的: 5,400+ 只股票
 ├── 1. 日频面板数据 (10 年跨度):
 │     5,400 股票 × 2,420 交易日 ≈ 1,300 万行
-│     单日全截面特征宽表 (200 因子): 约 10 GB 内存
+│     单日全截面 (5,400 × 200 × float64 8 字节): 约 8.64 MB；十年面板 float32: 约 10.45 GB（十进制，不含索引、额外列、计算临时量与压缩）
 ├── 2. 分钟线高频数据 (5 年跨度):
 │     5,400 股票 × 1,210 日 × 240 分钟 ≈ 15.6 亿行！
 │     解压后原始数据体量: 约 150 GB ~ 250 GB
@@ -244,7 +244,7 @@ print(top_liquid_stocks)
 
 下面的基准压测脚本生成 **2,000 只股票 × 500 个交易日（共 1,000,000 行面板数据）**，在完全相同的硬件环境下，严格对比 Pandas 与 Polars 在执行**时序 20 日动量 + 截面百分比 Rank 排序**双重密集计算任务下的耗时与数值一致性。
 
-在项目根目录运行 `python3 -m tutorial.examples.lecture_03_benchmark_massive` 或直接执行脚本。
+在项目根目录运行 `uv run --locked python -m examples.lecture_03_benchmark_massive`。
 
 <<< @/examples/lecture_03_benchmark_massive.py
 
@@ -287,5 +287,5 @@ print(top_liquid_stocks)
 ### 课后动手实训：
 > **实操任务**：  
 > 1. 打开本地终端，使用 `uv init` 创建量化实验环境并成功安装 `polars`、`duckdb` 和 `pyarrow`。
-> 2. 运行 `tutorial/examples/lecture_03_benchmark_massive.py` 脚本，记录你本地硬件配置下的耗时比。
+> 2. 运行 `examples/lecture_03_benchmark_massive.py` 脚本，记录你本地硬件配置下的耗时比。
 > 3. 编写一个 Polars 表达式：计算每只股票过去 20 日的成交量移动均值（`vol_ma20`），并计算该均值在全市场当日总成交量中的百分比权重。

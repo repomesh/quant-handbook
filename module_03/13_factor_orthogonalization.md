@@ -145,7 +145,7 @@ $$\begin{aligned}
 
 下面的 Python 代码严格遵循机构级买方规范，封装了**对称正交化（Löwdin）与施密特顺序正交化**、**条件数健康诊断**以及**信息保留度分析**。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_13_factor_orthogonalization`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_13_factor_orthogonalization`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_13_factor_orthogonalization.py
 

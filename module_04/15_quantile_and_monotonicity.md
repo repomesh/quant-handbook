@@ -129,7 +129,7 @@ $$\text{Long Contribution Ratio} = \frac{\overline{R}_{\text{Top}} - \overline{R
 
 下面的 Python 代码严格遵循机构级买方规范，利用 **Polars 原生分箱表达式**，高吞吐计算 5 分位/10 分位各组净值曲线、多空利差、多头超额与单调性打分。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_15_quantile_and_monotonicity`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_15_quantile_and_monotonicity`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_15_quantile_and_monotonicity.py
 
@@ -176,6 +176,6 @@ Group 5  (Top 优质多头组) |     490.76%   |        8.478   |      -5.21%
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_15_quantile_and_monotonicity.py`。
+> 1. 打开 `examples/lecture_15_quantile_and_monotonicity.py`。
 > 2. 将初始化参数中的 `n_quantiles` 从 5 调整为 10（进行更细腻的 10 分位回测），重新运行观察各组的收益阶梯。
 > 3. 思考题：当分位数从 5 组切分为 10 组甚至 20 组时，Top 组的年化收益通常会上升还是下降？为什么？这与组合换手率存在怎样的权衡取舍？

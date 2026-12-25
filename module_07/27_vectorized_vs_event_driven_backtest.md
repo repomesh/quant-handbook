@@ -129,7 +129,7 @@ Q_{i, t+}^{\text{sellable}} = Q_{i, t-}^{\text{sellable}} - Q_{\text{fill}}
 
 ## 5. 工业级事件驱动引擎实战
 
-在 `tutorial/examples/lecture_27_vectorized_vs_event_driven_backtest.py` 中，我们构建了生产级 `AshareEventDrivenEngine`：
+在 `examples/lecture_27_vectorized_vs_event_driven_backtest.py` 中，我们构建了生产级 `AshareEventDrivenEngine`：
 1. 实现了 `PositionLedger`（持仓簿）与 `CashLedger`（现金簿）；
 2. 严格按交易日历推进，支持 T+1 动态解冻与零股（Lot Rule）处理；
 3. 开盘估值与收盘估值严格物理隔离，原生支持部分成交与资金不足缩量；
@@ -138,7 +138,7 @@ Q_{i, t+}^{\text{sellable}} = Q_{i, t-}^{\text{sellable}} - Q_{\text{fill}}
 可在终端直接运行验证：
 
 ```bash
-python3 -m examples.lecture_27_vectorized_vs_event_driven_backtest
+uv run --locked python -m examples.lecture_27_vectorized_vs_event_driven_backtest
 ```
 
 <<< @/examples/lecture_27_vectorized_vs_event_driven_backtest.py

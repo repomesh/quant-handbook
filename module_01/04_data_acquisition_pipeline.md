@@ -139,7 +139,7 @@ data_lake/
 
 下面的 Python 代码严格遵循机构级买方规范，封装了**网络指数退避重试**、**原始价与后复权分离采集**、**增量合并更新**、**原子写入**以及**全量数据完整性自检**。
 
-在项目根目录运行 `python3 -m tutorial.examples.lecture_04_industrial_data_pipeline` 或直接执行脚本。
+在项目根目录运行 `uv run --locked python -m examples.lecture_04_industrial_data_pipeline`。
 
 <<< @/examples/lecture_04_industrial_data_pipeline.py
 

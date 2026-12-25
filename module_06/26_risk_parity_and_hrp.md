@@ -166,7 +166,7 @@ flowchart TD
 
 ## 6. 工业级 HRP 资产配置引擎实战
 
-在 `tutorial/examples/lecture_26_risk_parity_and_hrp.py` 中，我们实现了生产级 `AshareHierarchicalRiskParity`：
+在 `examples/lecture_26_risk_parity_and_hrp.py` 中，我们实现了生产级 `AshareHierarchicalRiskParity`：
 1. 接收历史收益率，自动计算相关系数距离并调用 SciPy 层次聚类；
 2. 执行递归二分法确定各个股票或策略的 HRP 权重；
 3. 准确计算并验证各项资产的边际风险贡献（MRC）与总风险贡献（TRC）；
@@ -175,7 +175,7 @@ flowchart TD
 可在终端直接运行验证：
 
 ```bash
-python3 -m examples.lecture_26_risk_parity_and_hrp
+uv run --locked python -m examples.lecture_26_risk_parity_and_hrp
 ```
 
 <<< @/examples/lecture_26_risk_parity_and_hrp.py

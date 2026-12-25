@@ -306,7 +306,7 @@ $$\text{MRAD}^\tau = \frac{1}{N} \sum_{n=1}^N \left| B_n^\tau - 1 \right|$$
 
 ## 8. 工业级 Barra 结构化风险引擎实现
 
-在 `tutorial/examples/lecture_23_barra_risk_model_architecture.py` 中，我们构建了生产级 `AshareBarraRiskEngine`，严格实现了：
+在 `examples/lecture_23_barra_risk_model_architecture.py` 中，我们构建了生产级 `AshareBarraRiskEngine`，严格实现了：
 1. 逐日对齐的 `(T, N, K)` 历史暴露与市值权重 WLS 回归；
 2. EWMA 因子协方差矩阵 $F$ 估计；
 3. 特异性方差残差中心化与经验贝叶斯平滑收缩；
@@ -315,7 +315,7 @@ $$\text{MRAD}^\tau = \frac{1}{N} \sum_{n=1}^N \left| B_n^\tau - 1 \right|$$
 可在终端直接运行验证：
 
 ```bash
-python3 -m examples.lecture_23_barra_risk_model_architecture
+uv run --locked python -m examples.lecture_23_barra_risk_model_architecture
 ```
 
 <<< @/examples/lecture_23_barra_risk_model_architecture.py

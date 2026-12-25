@@ -123,7 +123,7 @@ $$\text{CumIC}_t = \sum_{\tau=1}^t \text{IC}_\tau$$
 
 下面的 Python 代码严格遵循机构级买方规范，基于 **Polars 截面并行表达式**，计算每日 Pearson 与 Spearman Rank IC，并输出完整的时序统计量、HAC 检验与累积 IC 曲线。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_14_factor_ic_metrics`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_14_factor_ic_metrics`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_14_factor_ic_metrics.py
 
@@ -189,6 +189,6 @@ shape: (5, 7)
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_14_factor_ic_metrics.py`。
+> 1. 打开 `examples/lecture_14_factor_ic_metrics.py`。
 > 2. 将引擎初始化参数中的 `hac_lags` 设置为 5（模拟 5 日持仓重叠期的自相关修正），观察此时输出的 `rank_t_stat` 相比 i.i.d 假设下的 14.08 发生了多大程度的稳健收缩？
 > 3. 思考题：如果一个因子的 Rank IC 均值高达 0.08，但累积 IC 曲线呈现“前 3 年平坦，最近 1 个月突然暴拉”的形态，这样的因子能否直接投入实盘？为什么？

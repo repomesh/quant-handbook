@@ -74,7 +74,7 @@ snapshot = engine.get_market_snapshot("2023-04-14", symbols=["OLD.SH", "NEW.SZ"]
 
 下面的 Python 代码严格遵循机构级买方规范，将第 5、6、7 讲的核心组件无缝组合，并内置了完备的渗透测试。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_08_pit_engine_practice`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_08_pit_engine_practice`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_08_pit_engine_practice.py
 
@@ -90,7 +90,7 @@ shape: (3, 5)
 │ NEW.SZ  ┆ 2023-04-14 ┆ false       ┆ null          ┆ 电子          │
 │ OLD.SH  ┆ 2023-04-14 ┆ true        ┆ 2022-12-31    ┆ 食品饮料      │
 └─────────┴────────────┴─────────────┴───────────────┴───────────────┘
-合成样例通过；完整边界验证请运行 python -m unittest discover -s tests -v
+合成样例通过；完整边界验证请运行 `uv run --locked --extra ml --extra deep --extra optimization python -m unittest discover -s tests -v`
 ```
 
 1. **`OLD.SH`**：上市时间充足、无风险警示、正常交易，成功入池（`in_universe = true`），正确对齐 2022 年报（食品饮料行业）；
@@ -122,7 +122,7 @@ sequenceDiagram
 
 运行全局测试套件：
 ```bash
-PYTHONPATH=tutorial python3 -m unittest discover -s tutorial/tests -v
+uv run --locked --extra ml --extra deep --extra optimization python -m unittest discover -s tests -v
 ```
 
 ---

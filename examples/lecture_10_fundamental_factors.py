@@ -104,7 +104,7 @@ if __name__ == "__main__":
             "net_profit_ttm": 15.0,
             "revenue_ttm": 500.0,
             "total_equity": 30.0,  # 净资产极薄
-            "total_assets": 1200.0, # 负债上万亿
+            "total_assets": 1200.0, # 总资产 1,200 亿元；负债 = 1,170 亿元
             "ocf_ttm": -80.0, # 现金流枯竭
             "net_profit_q": 3.75,
             "net_profit_ly_same_q": 10.0

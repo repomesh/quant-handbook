@@ -114,7 +114,7 @@ $$C_N^k = \binom{N}{k} = \frac{N!}{k!(N - k)!}$$
 
 在横截面量化模型中，同一交易日内全市场 5,000 只股票是一起联合决策的。因此，**切分必须以“日期（Date Group）”为原子单位，绝不能将同一天的股票割裂到不同的折中！**
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_18_financial_cv_purging_embargo`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_18_financial_cv_purging_embargo`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_18_financial_cv_purging_embargo.py
 
@@ -127,7 +127,7 @@ CPCV 生成 15 组有标签清洗的研究切分；不等同于独立样本或�
 ```
 
 1. **Purging 隔离区清晰可见**：
-   - 在折 1 中，训练集截至 `2023-09-13`，而测试集从 `2023-09-21` 才正式开始。中间留出了整整 6 个交易日的物理隔离区，确保持有期为 5 天的标签在测试集开始前已完全结算！
+   - 在折 1 中，训练集截至 `2023-09-13`，而测试集从 `2023-09-21` 才正式开始。中间有 5 个样例日期（9 月 14、15、18、19、20 日）。标签结束时间必须早于测试起点；示例使用工作日模拟日历，生产环境须用实际交易日历与标签可用时间。
 2. **CPCV 组合全覆盖**：
    - 算法自动生成 15 组经过标签清洗的研究切分，为模型在不同宏观牛熊环境下的压力测试提供了最严密的数据边界。
 
@@ -143,6 +143,6 @@ CPCV 生成 15 组有标签清洗的研究切分；不等同于独立样本或�
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_18_financial_cv_purging_embargo.py`。
+> 1. 打开 `examples/lecture_18_financial_cv_purging_embargo.py`。
 > 2. 将标签前瞻持有期 `forward_horizon` 从 5 天增加为 20 天（模拟月度调仓模型），观察此时折 1 中训练集结束日与测试集开始日之间的 Purging 隔离区宽度发生了怎样的相应扩张？
 > 3. 思考题：在滚动训练（Walk-Forward Validation）中，如果将模型训练频率从“每月滚动一次”提高为“每周滚动一次”，计算算力消耗与特征更新时效之间存在怎样的权衡？

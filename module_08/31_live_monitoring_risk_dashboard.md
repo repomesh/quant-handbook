@@ -181,7 +181,7 @@ flowchart LR
 
 ## 7. 特征分布漂移监控：群体稳定性指标（PSI）
 
-在机器学习选股策略上线后，很多模型往往在运行半年后逐渐失效。这通常不是代码 Bug，而是因为金融市场的数据生成分布发生了**协变量偏移（Covariate Shift / Concept Drift）**！
+在机器学习选股策略上线后，很多模型往往在运行半年后逐渐失效。应区分数据故障、**协变量偏移（Covariate Shift）**（输入分布 $P(X)$ 变化，严格定义下 $P(Y|X)$ 不变）和**概念漂移（Concept Drift）**（特征与标签的条件关系 $P(Y|X)$ 变化）。PSI 只反映所监测特征的分箱边际分布差异，不能单独证明协变量偏移的全部假设或检测概念漂移。概念漂移需结合已成熟标签的样本外预测误差、IC 等另行评估。
 
 ### 7.1 群体稳定性指标（PSI）数学推导
 群体稳定性指标（Population Stability Index, PSI）用于衡量基准样本（如训练集或历史回测期）与当前实盘样本在特征边际分布上的相对熵偏离：
@@ -202,7 +202,7 @@ flowchart TD
     Calc --> Eval{"PSI 偏离度分级评定"}
     Eval -->|< 0.10| P1["特征分布高度稳健 (Stable)"]
     Eval -->|0.10 ~ 0.25| P2["轻中度漂移 (Warning): 触发特征审查"]
-    Eval -->|≥ 0.25| P3["严重概念漂移 (Critical): 强制熔断新买入！"]
+    Eval -->|≥ 0.25| P3["严重特征分布变化 (Critical): 按策略配置触发风控复核"]
 ```
 
 ### 7.2 工业级分箱与数值防暴平滑
@@ -213,7 +213,7 @@ flowchart TD
 
 ## 8. 工业级风控监控看板与执行层联动实战
 
-在 `tutorial/examples/lecture_31_live_monitoring_risk_dashboard.py` 中，我们构建了生产级 `AshareRiskMonitor`：
+在 `examples/lecture_31_live_monitoring_risk_dashboard.py` 中，我们构建了生产级 `AshareRiskMonitor`：
 1. 完整实现滚动实现跟踪误差、Barra 风格偏离、相对净值最大回撤与 PSI 特征漂移监测；
 2. 实现了带记忆保持与显式审批解锁机制的三级回撤熔断状态机；
 3. 输出机器可读的 `RiskControls` 结构化对象，原生与第 27 讲 `AshareEventDrivenEngine` 联动，实现在风险超标时自动阻断新买入指令。
@@ -221,7 +221,7 @@ flowchart TD
 可在终端直接运行验证：
 
 ```bash
-python3 -m examples.lecture_31_live_monitoring_risk_dashboard
+uv run --locked python -m examples.lecture_31_live_monitoring_risk_dashboard
 ```
 
 <<< @/examples/lecture_31_live_monitoring_risk_dashboard.py

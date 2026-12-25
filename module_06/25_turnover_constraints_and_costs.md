@@ -74,7 +74,7 @@ $$C_{\text{linear}}(\Delta \mathbf{w}) = \sum_{i=1}^N \left( c_i^{\text{buy}} (\
 在对称费率教学简化下，可表示为 L1 范数形式：
 $$C_{\text{linear}}(\Delta \mathbf{w}) = \mathbf{c}^T |\mathbf{w} - \mathbf{w}_{\text{prev}}| = c \cdot \|\mathbf{w} - \mathbf{w}_{\text{prev}}\|_1$$
 
-- **凸性证明**：绝对值函数 $|\cdot|$ 及 L1 范数 $\|\cdot\|_1$ 为严格凸函数，在 cvxpy 中直接通过 `cp.norm1(w - w_prev)` 调用，天然满足 Disciplined Convex Programming (DCP) 规范！
+- **凸性证明**：绝对值函数 $|\cdot|$ 及 L1 范数 $\|\cdot\|_1$ 为凸函数（一般不是严格凸函数，例如绝对值函数在正半轴为线性），在 cvxpy 中直接通过 `cp.norm1(w - w_prev)` 调用，天然满足 Disciplined Convex Programming (DCP) 规范！
 
 ### 3.2 L2 二次市场冲击惩罚项（Almgren-Chriss 暂时冲击模型）
 
@@ -138,7 +138,7 @@ flowchart TD
 
 ## 6. 工业级带换手成本的凸优化器实战
 
-在 `tutorial/examples/lecture_25_turnover_constraints_and_costs.py` 中，我们实现了生产级 `AshareTurnoverConstrainedOptimizer`：
+在 `examples/lecture_25_turnover_constraints_and_costs.py` 中，我们实现了生产级 `AshareTurnoverConstrainedOptimizer`：
 1. 完整输入上一期真实持仓 `w_prev`、线性费率向量 $\mathbf{c}$ 与规模冲击对角矩阵 $\Gamma$；
 2. 联合求解包含 L1/L2 成本惩罚与单期单边换手率上限 $\tau_{\max}$ 的凸优化问题；
 3. 内置 `trace_pareto_frontier()` 扫掠求解器，自动输出换手上限敏感性报告。
@@ -146,7 +146,7 @@ flowchart TD
 可在终端直接运行验证：
 
 ```bash
-python3 -m examples.lecture_25_turnover_constraints_and_costs
+uv run --locked --extra optimization python -m examples.lecture_25_turnover_constraints_and_costs
 ```
 
 <<< @/examples/lecture_25_turnover_constraints_and_costs.py

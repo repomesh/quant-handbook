@@ -26,7 +26,7 @@ tags: ["动态Universe", "ST股票", "停牌处理", "交易掩码", "退市新�
 ├── 后来成长为行业龙头的公司 (2018 年可能是微盘暴涨股) ─── [被静态池保留]
 ├── 正常稳健经营的公司 ────────────────────────── [被静态池保留]
 └── 后来发生重大财务造假、连续一字跌停并退市的垃圾公司 ── [在静态池中彻底蒸发！]
-      ├── 典型代表：康美药业、康得新、乐视网、凯乐科技、退市博天...
+      ├── 典型代表：康得新、乐视网、凯乐科技、退市博天等
       └── 真实历史：在 2018-2023 年间，这些股票曾让无数投资者亏损 95% 以上
 ```
 
@@ -136,7 +136,7 @@ $$\mathbf{M} \in \{0, 1\}^{T \times N}$$
 
 下面的参考实现按日期组织查询，并用 Polars 完成当日连接与过滤。重点是时间口径和缺失处理，严格保证零前瞻未来数据。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_05_dynamic_universe_builder`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_05_dynamic_universe_builder`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_05_dynamic_universe_builder.py
 

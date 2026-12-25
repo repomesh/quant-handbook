@@ -115,7 +115,7 @@ pit_financials_schema:
 
 下面的 Python 代码严格遵循机构级买方规范，封装了**时序严格截断**、**同日双报解构**、**历史版本更正隔离**与**自动化零泄漏断言**。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_06_pit_financial_engine`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_06_pit_financial_engine`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_06_pit_financial_engine.py
 
@@ -148,6 +148,6 @@ shape: (3, 4)
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_06_pit_financial_engine.py`。
+> 1. 打开 `examples/lecture_06_pit_financial_engine.py`。
 > 2. 模拟向数据集中追加一条更正公告：在 2023-05-10 发布对 2022 年报的会计更正（将 ROE 从 0.3 下修至 0.15）。
 > 3. 运行引擎分别查询 2023-04-20 与 2023-05-15 的截面，确认在更正发布前后的历史取值完全符合因果律。

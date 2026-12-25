@@ -94,7 +94,7 @@ flowchart TD
 
 下面的 Python 代码严格遵循机构级买方规范，基于 `shap.TreeExplainer`，实现**全局特征重要性排序**、**个股决策瀑布分解**与**双因子交互矩阵提取**。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_20_shap_interpretability`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked --extra ml python -m examples.lecture_20_shap_interpretability`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_20_shap_interpretability.py
 
@@ -159,6 +159,6 @@ shape: (3, 3)
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_20_shap_interpretability.py`。
+> 1. 打开 `examples/lecture_20_shap_interpretability.py`。
 > 2. 选取全市场预测得分最高（Top 1）的股票，打印其对应的 SHAP 局部瀑布图，观察驱动其登顶的最核心主力因子是哪几个？
 > 3. 思考题：在实盘风控中，如果某只股票的最终预测得分很高，但其 SHAP 拆解显示 90% 的得分仅仅来自于单一因子（如某个微盘股相关特征），而其他 20 个基本面因子贡献全部为负，这种持仓是否存在“单因子暴露过载”的脆弱性风险？应该如何设置风控阈值？

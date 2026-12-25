@@ -58,7 +58,7 @@ flowchart LR
 
 $$\mathbb{E}[R_{\text{excess}, i}] = \hat{\alpha} + \hat{\beta} \cdot \left( \operatorname{Percentile}(s_i) - 0.5 \right)$$
 
-其中 $\hat{\beta}$ 真实度量了“在横截面上每提升 1 个百分点位次，未来预期能够跑赢基准多少收益”。
+其中 $\hat{\beta}$ 对应分位数从 0 到 1（整个区间）的拟合预期超额收益差；提升 1 个百分点（0.01）对应 $\hat{\beta}/100$ 的持有期预期超额收益变化。
 
 ---
 
@@ -83,7 +83,7 @@ $$\mathbb{E}[R_{\text{excess}, i}] = \hat{\alpha} + \hat{\beta} \cdot \left( \op
 
 下面的 Python 代码严格遵循机构级买方规范，包含**截面预处理**、**Purged 边界切分**、**LightGBM 排序训练**、**Rank-to-Return 收益校准**与**收盘 Top-10 目标持仓权重生成**。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_22_ml_stock_selection_pipeline`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked --extra ml python -m examples.lecture_22_ml_stock_selection_pipeline`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_22_ml_stock_selection_pipeline.py
 

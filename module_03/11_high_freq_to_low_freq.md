@@ -22,7 +22,7 @@ tags: ["高频低频化", "OFI", "订单流不平衡", "聪明钱因子", "微�
 
 ```
 高频低频化 (HF to LF) 的破局之道
-├── 1. 数据源头: 采集全市场 3秒一次的 Level-2 逐笔快照与订单簿深度数据 (日均数十 GB)
+├── 1. 数据源头: 采集全市场 Level-2 盘口快照（以约 3 秒采样为例）及独立的逐笔委托、逐笔成交事件流 (日均数十 GB)
 ├── 2. 算力清洗: 在微观盘口状态机中，提炼出具有极高信噪比的微观特征 (OFI、主买大单净额、挂单撤单比)
 └── 3. 降维聚合: 将日内 4,800 个微观快照按统计量压缩为日频/周频特征，输入多因子中性化模型中调仓！
 结果: 既规避了纯高频的毫秒级容量天花板，又汲取了高频微观结构的高信噪比，实现了“百亿容量 + 高夏普”的完美融合！
@@ -49,7 +49,7 @@ tags: ["高频低频化", "OFI", "订单流不平衡", "聪明钱因子", "微�
 
 ```mermaid
 flowchart TD
-    subgraph LOB["Level-2 订单簿五档盘口 (3秒快照)"]
+    subgraph LOB["Level-2 订单簿盘口 (示意：3秒快照，截取前五档)"]
         Ask["卖一档: 卖一价 P_ask | 卖一量 V_ask"]
         Mid["中间价: P_mid = (P_ask + P_bid) / 2"]
         Bid["买一档: 买一价 P_bid | 买一量 V_bid"]
@@ -96,7 +96,7 @@ $$OFI_n = I_{bid,n} - I_{ask,n}$$
 
 ## 4. 日内高频快照向低频特征的聚合算法
 
-在 A 股，每个交易日（09:30-11:30, 13:00-15:00）每只股票会产生 **约 4,800 个 Level-2 3秒快照**。
+以 240 分钟、每 3 秒采样一次的简化教学口径估算，一只股票一天约有 4,800 个快照。实际推送由交易所、品种和供应商协议决定。常规股票即时行情通常含五档（Level-1）；[上交所 Level-2 产品](https://english.sse.com.cn/markets/dataservice/products/)提供十档深度及逐笔信息等增值内容，可按研究需要截取前五档。快照是时点状态，逐笔是事件流，不能混为一谈。
 
 ### 4.1 算法一：全天累计标准化 OFI 因子（Norm OFI）
 将全天 4,800 个快照的 $OFI_n$ 进行累加，并除以全天平均挂单深度进行无量纲化：
@@ -120,7 +120,7 @@ $$\text{OFI}_{daily} = \frac{\sum_{n=1}^N OFI_n}{\frac{1}{N} \sum_{n=1}^N (V_{bi
 
 下面的 Python 模块模拟全天 4,800 条高密度快照，示范 **Cont-Kukanov-Stoikov 订单流不平衡（OFI）计算与日频降维聚合流水线**。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_11_high_freq_to_low_freq`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_11_high_freq_to_low_freq`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_11_high_freq_to_low_freq.py
 
@@ -162,6 +162,6 @@ shape: (2, 6)
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_11_high_freq_to_low_freq.py`。
-> 2. 观察 `compute_intraday_ofi` 函数中的状态机逻辑，思考如果行情供应商提供了 Level-2 买一到买五（五档深度），如何将单档 OFI 扩展为**多档衰减 OFI（Multi-Level OFI）**？
+> 1. 打开 `examples/lecture_11_high_freq_to_low_freq.py`。
+> 2. 观察 `compute_intraday_ofi` 函数中的状态机逻辑，思考如果行情供应商提供了 Level-2 深度并选取买卖各前五档，如何将单档 OFI 扩展为**多档衰减 OFI（Multi-Level OFI）**？
 > 3. 为什么在 A 股早盘集合竞价结束时（09:25 开盘价确定至 09:30 之间）的静默期挂单量，对全天价格发现具有极高的权重？

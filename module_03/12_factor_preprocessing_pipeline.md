@@ -140,7 +140,7 @@ $$\mathbf{X}^T \mathbf{W} \hat{\boldsymbol{\epsilon}} = \mathbf{X}^T \mathbf{W} 
 
 下面的 Python 代码严格遵循机构级买方规范，纯 NumPy 向量化实现 MAD 去极值、行业中位数填补、Z-Score 与 WLS 残差正交化，并自动化断言 $\mathbf{X}^T \mathbf{W} \hat{\boldsymbol{\epsilon}} \approx 0$。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_12_factor_preprocessing_pipeline`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_12_factor_preprocessing_pipeline`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_12_factor_preprocessing_pipeline.py
 
@@ -167,6 +167,6 @@ $$\mathbf{X}^T \mathbf{W} \hat{\boldsymbol{\epsilon}} = \mathbf{X}^T \mathbf{W} 
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_12_factor_preprocessing_pipeline.py`。
+> 1. 打开 `examples/lecture_12_factor_preprocessing_pipeline.py`。
 > 2. 将权重参数 `weights` 替换为全 1 向量（`weights = np.ones(n)`），观察此时 WLS 退化为普通最小二乘法（OLS）。
 > 3. 运行后观察无权市值相关系数（`np.corrcoef(residuals, log_mcap)[0, 1]`）是否会精确降为 0.000000？思考为什么加权与无权正交不可兼得？

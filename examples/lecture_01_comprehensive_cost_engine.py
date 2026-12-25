@@ -33,7 +33,7 @@ class QuantCostAttributionEngine:
 
     def calculate_flam_theoretical_metrics(self, params: FLAMParameters) -> dict:
         """
-        基于 Grinold & Kahn (1999) 主动管理基本法则 (Fundamental Law of Active Management)
+        基于 Grinold & Kahn (1999) 基本法则及 Clarke、de Silva、Thorley (2002) 的 TC 扩展
         计算理论信息比率 (IR) 与理论毛超额收益 (Gross Alpha)
         公式:
           N_annual = (Universe_Size) * (250 / Rebalance_Days)

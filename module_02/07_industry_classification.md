@@ -122,7 +122,7 @@ $$\min_{\{f_j\}} \sum_{i=1}^N w_i \left( R_i - \sum_{j=1}^J I_{i,j} f_j \right)^
 
 下面的 Python 代码使用 **Polars** 实现了全市场股票到申万一级行业的高性能映射，并一键构造出用于后续多因子中性化回归的标准哑变量矩阵（Dummy Matrix）。
 
-在项目根目录运行 `PYTHONPATH=tutorial python3 -m examples.lecture_07_industry_engine`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
+在项目根目录运行 `uv run --locked python -m examples.lecture_07_industry_engine`。依赖安装、共享模块和数据契约见[项目说明](../README.md)。
 
 <<< @/examples/lecture_07_industry_engine.py
 
@@ -143,6 +143,6 @@ $$\min_{\{f_j\}} \sum_{i=1}^N w_i \left( R_i - \sum_{j=1}^J I_{i,j} f_j \right)^
 
 ### 课后动手实训：
 > **实操任务**：  
-> 1. 打开 `tutorial/examples/lecture_07_industry_engine.py`。
+> 1. 打开 `examples/lecture_07_industry_engine.py`。
 > 2. 编写一个测试函数，验证生成的哑变量矩阵在每一行上的数值求和是否严格等于 1（`assert (matrix.select(pl.all().sum_horizontal()) == 1).all()`）。
 > 3. 思考题：如果一个量化多因子策略只在“医药生物”单个行业内部选股（行业内增强），此时还需要做申万一级行业的哑变量中性化吗？为什么？
